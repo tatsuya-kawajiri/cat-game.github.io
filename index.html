@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>猫の一日</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="room">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">落とすものと、落とさないもの</p>
+          <h1>猫の一日</h1>
+        </div>
+        <p class="scene-meta">
+          <span id="scene-index">1</span> / <span id="scene-total">5</span>
+          <strong id="scene-name">朝の机</strong>
+        </p>
+      </header>
+
+      <main class="stage">
+        <section class="play">
+          <canvas id="game" width="860" height="560" aria-label="猫のいる机"></canvas>
+          <p id="hint" class="hint"></p>
+        </section>
+
+        <aside class="panel">
+          <p class="story" id="story"></p>
+          <div class="legend">
+            <p><span class="dot target"></span>落としていいもの</p>
+            <p><span class="dot keep"></span>落としてはいけないもの</p>
+            <p><span class="dot shift"></span>運ぶと色が変わるもの</p>
+            <p><span class="dot pair"></span>二つそろえて落とすもの</p>
+          </div>
+          <ul class="help">
+            <li><kbd>↑</kbd><kbd>↓</kbd><kbd>←</kbd><kbd>→</kbd> 歩く</li>
+            <li>ものに体当たりして押す</li>
+            <li>落とせるのは机の右端だけ</li>
+            <li>同じ組の二つは、くっつけてから落とす</li>
+            <li><kbd>R</kbd> この場面をやり直す</li>
+          </ul>
+          <button type="button" id="reset">やり直す</button>
+          <button type="button" id="open-select">場面を選ぶ</button>
+        </aside>
+      </main>
+    </div>
+
+    <div id="overlay" class="overlay">
+      <div class="card">
+        <p class="eyebrow" id="overlay-kicker">猫の一日</p>
+        <h2 id="overlay-title">机の上が、気になる。</h2>
+        <p id="overlay-body">落とすものだけを床へ。大事なものは、残しておく。</p>
+        <div id="scene-list" class="scene-list"></div>
+        <button type="button" id="overlay-next">はじめる</button>
+        <button type="button" id="overlay-select" class="ghost">場面を選ぶ</button>
+      </div>
+    </div>
+
+    <script src="game.js"></script>
+  </body>
+</html>

@@ -1,0 +1,281 @@
+:root {
+  --wall: #3a2a22;
+  --wall-2: #4a3428;
+  --paper: #f6ead6;
+  --ink: #2b2118;
+  --muted: #d8c3a4;
+  --paw: #c45c3e;
+  --keep: #3f6d62;
+  --shadow: rgba(18, 10, 6, 0.45);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+  background:
+    radial-gradient(circle at 15% 0%, #5a4032 0%, transparent 34%),
+    radial-gradient(circle at 90% 100%, #2a1c16 0%, transparent 32%),
+    var(--wall);
+  color: var(--paper);
+  font-family: "Hiragino Mincho ProN", "Yu Mincho", serif;
+}
+
+button,
+kbd {
+  font-family: "Hiragino Sans", "Yu Gothic", sans-serif;
+}
+
+.room {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 24px 18px 36px;
+}
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+
+.eyebrow {
+  margin: 0 0 4px;
+  letter-spacing: 0.16em;
+  font-size: 12px;
+  color: #e2c49a;
+  font-family: "Hiragino Sans", "Yu Gothic", sans-serif;
+}
+
+h1,
+h2 {
+  margin: 0;
+  font-weight: 600;
+}
+
+h1 {
+  font-size: 32px;
+}
+
+.scene-meta {
+  margin: 0;
+  text-align: right;
+  color: var(--muted);
+  font-family: "Hiragino Sans", "Yu Gothic", sans-serif;
+  font-size: 14px;
+}
+
+.scene-meta strong {
+  display: block;
+  margin-top: 4px;
+  color: var(--paper);
+  font-size: 18px;
+}
+
+.stage {
+  display: grid;
+  grid-template-columns: minmax(280px, 1fr) 250px;
+  gap: 20px;
+  align-items: start;
+}
+
+canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: #6b4a32;
+  border: 1px solid rgba(246, 234, 214, 0.16);
+  box-shadow: 0 18px 40px var(--shadow);
+}
+
+.hint {
+  min-height: 1.5em;
+  margin: 12px 0 0;
+  color: var(--muted);
+  font-family: "Hiragino Sans", "Yu Gothic", sans-serif;
+  font-size: 14px;
+}
+
+.panel {
+  background: rgba(28, 18, 12, 0.42);
+  border: 1px solid rgba(226, 196, 154, 0.18);
+  padding: 16px;
+}
+
+.story {
+  margin: 0 0 16px;
+  line-height: 1.7;
+}
+
+.legend,
+.help {
+  font-family: "Hiragino Sans", "Yu Gothic", sans-serif;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.legend p,
+.help {
+  margin: 0;
+}
+
+.legend p + p {
+  margin-top: 6px;
+}
+
+.dot {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  margin-right: 6px;
+  border-radius: 50%;
+}
+
+.dot.target {
+  background: var(--paw);
+}
+
+.dot.keep {
+  background: #7fb3a6;
+}
+
+.dot.shift {
+  background: linear-gradient(90deg, #7fb3a6, #c45c3e);
+}
+
+.dot.pair {
+  background: #c45c3e;
+  box-shadow: 6px 0 0 #c45c3e;
+  margin-right: 12px;
+}
+
+.help {
+  margin: 16px 0;
+  padding: 0;
+  list-style: none;
+  line-height: 1.8;
+}
+
+kbd {
+  display: inline-block;
+  min-width: 1.4em;
+  margin-right: 2px;
+  padding: 1px 5px;
+  border: 1px solid rgba(226, 196, 154, 0.35);
+  background: #241810;
+  font-size: 11px;
+}
+
+button {
+  appearance: none;
+  width: 100%;
+  border: 1px solid rgba(226, 196, 154, 0.35);
+  background: #3a281e;
+  color: var(--paper);
+  padding: 10px 8px;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #4b3428;
+}
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: rgba(16, 10, 6, 0.62);
+}
+
+.overlay.hidden {
+  display: none;
+}
+
+.card {
+  width: min(420px, calc(100% - 32px));
+  padding: 28px;
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: 0 20px 50px var(--shadow);
+}
+
+.card .eyebrow {
+  color: var(--paw);
+}
+
+.card p {
+  line-height: 1.7;
+}
+
+.card button {
+  margin-top: 8px;
+  background: var(--paw);
+  border-color: var(--paw);
+}
+
+.card button.ghost {
+  background: transparent;
+  color: var(--ink);
+  border-color: rgba(43, 33, 24, 0.25);
+}
+
+.scene-list {
+  display: grid;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.scene-list.hidden,
+.card button.hidden {
+  display: none;
+}
+
+.scene-list button {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 0;
+  background: #efe0c8;
+  color: var(--ink);
+  border-color: rgba(43, 33, 24, 0.16);
+  text-align: left;
+}
+
+.scene-list button:hover {
+  background: #e6d2b4;
+}
+
+.scene-list button.current {
+  border-color: var(--paw);
+}
+
+.scene-list small {
+  color: #7a6450;
+  font-family: "Hiragino Sans", "Yu Gothic", sans-serif;
+}
+
+#open-select {
+  margin-top: 8px;
+}
+
+@media (max-width: 860px) {
+  .stage {
+    grid-template-columns: 1fr;
+  }
+
+  .topbar,
+  .scene-meta {
+    text-align: left;
+  }
+
+  .topbar {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
